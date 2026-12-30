@@ -1,0 +1,13 @@
+id = "org.quarkcode.python-lsp"
+name = "Python LSP (pyright)"
+version = "0.1.0"
+author = "QuarkCode"
+description = "Connects QuarkCode to native pyright-langserver over stdio/JSON-RPC."
+entry = "plugin.wasm"
+
+[languages.python]
+extensions = ["py", "pyi"]
+comment_line = "#"
+
+[permissions]
+provide_lsp = true

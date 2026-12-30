@@ -1,0 +1,13 @@
+id = "org.quarkcode.rust-lsp"
+name = "Rust LSP (rust-analyzer)"
+version = "0.1.0"
+author = "QuarkCode"
+description = "Connects QuarkCode to native rust-analyzer over stdio/JSON-RPC."
+entry = "plugin.wasm"
+
+[languages.rust]
+extensions = ["rs"]
+comment_line = "//"
+
+[permissions]
+provide_lsp = true

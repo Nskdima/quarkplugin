@@ -1,0 +1,17 @@
+[package]
+name = "hello-quark-plugin"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = "0.41"
+
+[package.metadata.component]
+package = "quarkcode:plugin"
+
+[package.metadata.component.target]
+path = "../../../wit"
+world = "quark-plugin"

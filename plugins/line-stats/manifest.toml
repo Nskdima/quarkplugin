@@ -1,0 +1,12 @@
+id = "org.quarkcode.line-stats"
+name = "Line & Word Stats"
+version = "0.1.0"
+author = "QuarkCode"
+description = "Shows line and word counts in the status bar via zero-copy buffer-handle."
+entry = "plugin.wasm"
+
+[permissions]
+buffer_read = true
+register_commands = true
+ui_status_bar = true
+provide_lsp = false

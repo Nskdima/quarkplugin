@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-30",
+  "plugins": [
+    {
+      "id": "org.quarkcode.line-stats",
+      "name": "Line & Word Stats",
+      "version": "0.1.0",
+      "author": "QuarkCode",
+      "description": "Показывает количество строк и слов в статус-баре через zero-copy buffer-handle и добавляет команду в палитру.",
+      "repository": "https://github.com/Nskdima/quarkplugin",
+      "download_url": "https://github.com/Nskdima/quarkplugin/releases/latest/download/line-stats-0.1.0.qkcode",
+      "sha256": "21183aafed079a26f5ffeaa35a4b4d864275d4e5f1c595c3bd9266356457cdf8",
+      "min_editor_version": "0.1.0",
+      "languages": [],
+      "permissions": {
+        "buffer_read": true,
+        "buffer_write": false,
+        "register_commands": true,
+        "ui_status_bar": true,
+        "ui_tree_view": false,
+        "provide_lsp": false
+      }
+    },
+    {
+      "id": "org.quarkcode.rust-lsp",
+      "name": "Rust LSP (rust-analyzer)",
+      "version": "0.1.0",
+      "author": "QuarkCode",
+      "description": "Подключает QuarkCode к нативному rust-analyzer по stdio/JSON-RPC.",
+      "repository": "https://github.com/Nskdima/quarkplugin",
+      "download_url": "https://github.com/Nskdima/quarkplugin/releases/latest/download/rust-lsp-0.1.0.qkcode",
+      "sha256": "fb604d8cac4a9929019eb9a4d3d758a62fab20ed9aa68299eb9b4f7b489190a0",
+      "min_editor_version": "0.1.0",
+      "languages": ["rust"],
+      "permissions": {
+        "buffer_read": false,
+        "buffer_write": false,
+        "register_commands": false,
+        "ui_status_bar": false,
+        "ui_tree_view": false,
+        "provide_lsp": true
+      }
+    },
+    {
+      "id": "org.quarkcode.python-lsp",
+      "name": "Python LSP (pyright)",
+      "version": "0.1.0",
+      "author": "QuarkCode",
+      "description": "Подключает QuarkCode к нативному pyright-langserver по stdio/JSON-RPC.",
+      "repository": "https://github.com/Nskdima/quarkplugin",
+      "download_url": "https://github.com/Nskdima/quarkplugin/releases/latest/download/python-lsp-0.1.0.qkcode",
+      "sha256": "a398674f4ed94c18560ecf39dce65b5c24b6396f73abf89e16b9ee359eaa48bd",
+      "min_editor_version": "0.1.0",
+      "languages": ["python"],
+      "permissions": {
+        "buffer_read": false,
+        "buffer_write": false,
+        "register_commands": false,
+        "ui_status_bar": false,
+        "ui_tree_view": false,
+        "provide_lsp": true
+      }
+    }
+  ]
+}

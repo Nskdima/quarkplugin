@@ -1,0 +1,18 @@
+# Rust build artifacts for plugin crates
+**/target/
+**/*.rs.bk
+
+# Temporary packaging directories
+**/.stage/
+*.zip
+*.log
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

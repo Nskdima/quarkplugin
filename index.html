@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuarkPlugin — Каталог плагинов QuarkCode</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">Q</span>
+        <div>
+          <h1>QuarkPlugin</h1>
+          <p class="subtitle">Каталог Wasm-плагинов (.qkcode) для редактора QuarkCode</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="https://github.com/Nskdima/quarkcode" target="_blank" rel="noopener">QuarkCode</a>
+        <a href="https://github.com/Nskdima/quarkplugin/blob/main/skills/quarkcode-plugin-dev/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+        <a class="btn btn-primary" href="https://github.com/Nskdima/quarkplugin/compare" target="_blank" rel="noopener">Добавить плагин (PR)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Поиск по названию, ID, описанию или языку…" autocomplete="off" />
+      <span id="count" class="count">0 плагинов</span>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+
+    <section class="submit-box">
+      <h2>Как добавить свой плагин</h2>
+      <p>
+        Опубликуйте <code>.qkcode</code> в GitHub Releases вашего репозитория,
+        посчитайте SHA-256 и откройте Pull Request с записью в <code>index.json</code>
+        (формат ссылки: <code>https://github.com/автор/репозиторий/releases/latest/</code>).
+      </p>
+      <p>
+        Для быстрого создания и портирования расширений VS Code используйте
+        <a href="https://github.com/Nskdima/quarkplugin/blob/main/skills/quarkcode-plugin-dev/SKILL.md" target="_blank" rel="noopener">skills/quarkcode-plugin-dev/SKILL.md</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>QuarkCode Ecosystem · MIT OR Apache-2.0</span>
+      <a href="index.json" target="_blank" rel="noopener">index.json</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

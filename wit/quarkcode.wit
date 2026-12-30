@@ -1,0 +1,108 @@
+package quarkcode:plugin@0.1.0;
+
+interface host-types {
+    record point {
+        line: u32,
+        column: u32,
+    }
+
+    record range {
+        start: point,
+        end: point,
+    }
+
+    record text-change {
+        start-byte: u64,
+        end-byte: u64,
+        start-point: point,
+        end-point: point,
+        new-text-len: u64,
+    }
+
+    enum severity {
+        info,
+        warning,
+        error,
+    }
+
+    record diagnostic {
+        uri: string,
+        range: range,
+        severity: severity,
+        message: string,
+        source: option<string>,
+    }
+
+    record status-bar-item {
+        id: string,
+        text: string,
+        tooltip: option<string>,
+        command-id: option<string>,
+        alignment-right: bool,
+    }
+
+    record tree-item {
+        id: string,
+        label: string,
+        description: option<string>,
+        command-id: option<string>,
+        collapsible: bool,
+    }
+
+    record palette-command {
+        id: string,
+        title: string,
+        category: option<string>,
+    }
+
+    record lsp-server-spec {
+        id: string,
+        language-ids: list<string>,
+        command: string,
+        args: list<string>,
+        env: list<tuple<string, string>>,
+        download-url: option<string>,
+    }
+}
+
+interface buffer-api {
+    use host-types.{point, range};
+
+    resource buffer-handle {
+        id: func() -> u64;
+        uri: func() -> string;
+        language-id: func() -> string;
+        version: func() -> u64;
+        byte-len: func() -> u64;
+        line-count: func() -> u32;
+        get-line: func(line: u32) -> option<string>;
+        get-range: func(r: range) -> option<string>;
+        get-byte-slice: func(start: u64, end: u64) -> option<string>;
+    }
+}
+
+interface host-ui {
+    use host-types.{diagnostic, palette-command, status-bar-item, tree-item, severity};
+
+    register-command: func(cmd: palette-command);
+    set-status-bar-item: func(item: status-bar-item);
+    remove-status-bar-item: func(id: string);
+    set-diagnostics: func(uri: string, items: list<diagnostic>);
+    set-tree-items: func(view-id: string, parent-id: option<string>, items: list<tree-item>);
+    notify: func(severity: severity, message: string);
+}
+
+world quark-plugin {
+    use host-types.{lsp-server-spec, text-change};
+    use buffer-api.{buffer-handle};
+
+    import buffer-api;
+    import host-ui;
+
+    export activate: func() -> result<_, string>;
+    export deactivate: func();
+    export provide-lsp-servers: func() -> list<lsp-server-spec>;
+    export on-document-open: func(buf: borrow<buffer-handle>);
+    export on-document-change: func(buf: borrow<buffer-handle>, changes: list<text-change>);
+    export on-command: func(command-id: string, active-buf: option<borrow<buffer-handle>>) -> result<_, string>;
+}

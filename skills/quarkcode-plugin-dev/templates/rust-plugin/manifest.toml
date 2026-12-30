@@ -1,0 +1,12 @@
+id = "org.example.hello-quark"
+name = "Hello QuarkCode"
+version = "0.1.0"
+author = "Your Name"
+description = "Минимальный шаблон плагина QuarkCode (.qkcode)"
+entry = "plugin.wasm"
+
+[permissions]
+buffer_read = true
+register_commands = true
+ui_status_bar = true
+provide_lsp = false
