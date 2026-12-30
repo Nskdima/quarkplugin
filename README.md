@@ -1,17 +1,20 @@
 # QuarkPlugin — Каталог и экосистема плагинов QuarkCode
 
-Официальный каталог `.qkcode` плагинов (GitHub Pages), agent-first скилл для ИИ-агентов и стартовые расширения для редактора **[QuarkCode](https://github.com/Nskdima/quarkcode)**.
+Официальный каталог `.qkcode` плагинов ([nskdima.github.io/quarkplugin](https://nskdima.github.io/quarkplugin/)), agent-first скилл для ИИ-агентов и стартовые расширения для редактора **[QuarkCode](https://github.com/Nskdima/quarkcode)**.
 
 ## Что внутри
 
-- **`index.json`** — машиночитаемый индекс каталога плагинов (подтягивается сайтом и будущим менеджером расширений внутри QuarkCode).
+- **`index.json`** — машиночитаемый индекс каталога плагинов (подтягивается сайтом и встроенным каталогом в окне «Плагины» редактора QuarkCode с проверкой SHA-256).
 - **`index.html` / `style.css` / `app.js`** — лёгкий статический сайт каталога для GitHub Pages (без сборщиков и фреймворков).
 - **`wit/quarkcode.wit`** — копия канонического контракта WIT Component Model из `Nskdima/quarkcode`.
 - **`skills/quarkcode-plugin-dev/`** — скилл (`SKILL.md`), спецификация `manifest.toml`, маппинг VS Code API → QuarkCode WIT API и шаблон плагина на Rust.
-- **`plugins/`** — стартовые реальные `.qkcode` плагины:
+- **`plugins/`** — 6 официальных `.qkcode` плагинов (`wasm32-wasip2`):
   - `line-stats` — подсчёт строк и слов через `buffer-handle` (zero-copy) + статус-бар + команда палитры.
   - `rust-lsp` — клей для `rust-analyzer`.
   - `python-lsp` — клей для `pyright-langserver --stdio`.
+  - `clangd-lsp` — клей для `clangd` (C / C++).
+  - `go-lsp` — клей для `gopls` (Go).
+  - `typescript-lsp` — клей для `typescript-language-server --stdio` (TypeScript / JavaScript).
 
 ## Как добавить свой плагин (PR)
 
@@ -31,4 +34,4 @@ https://github.com/<автор>/<репозиторий>/releases/latest/downloa
 
 ## Лицензия
 
-MPL-2.0
+[MPL-2.0](./LICENSE)
