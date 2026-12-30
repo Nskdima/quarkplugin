@@ -31,4 +31,4 @@ https://github.com/<автор>/<репозиторий>/releases/latest/downloa
 
 ## Лицензия
 
-MIT OR Apache-2.0
+MPL-2.0
