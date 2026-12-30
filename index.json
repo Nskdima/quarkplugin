@@ -61,6 +61,66 @@
         "ui_tree_view": false,
         "provide_lsp": true
       }
+    },
+    {
+      "id": "org.quarkcode.clangd-lsp",
+      "name": "C/C++ LSP (clangd)",
+      "version": "0.1.0",
+      "author": "QuarkCode",
+      "description": "Подключает QuarkCode к нативному clangd по stdio/JSON-RPC для C и C++.",
+      "repository": "https://github.com/Nskdima/quarkplugin",
+      "download_url": "https://github.com/Nskdima/quarkplugin/releases/latest/download/clangd-lsp-0.1.0.qkcode",
+      "sha256": "0588804602be959cfe87140c05266f1094252f6b719be6ef7298b1db84dc98ff",
+      "min_editor_version": "0.1.0",
+      "languages": ["c", "cpp"],
+      "permissions": {
+        "buffer_read": false,
+        "buffer_write": false,
+        "register_commands": false,
+        "ui_status_bar": false,
+        "ui_tree_view": false,
+        "provide_lsp": true
+      }
+    },
+    {
+      "id": "org.quarkcode.go-lsp",
+      "name": "Go LSP (gopls)",
+      "version": "0.1.0",
+      "author": "QuarkCode",
+      "description": "Подключает QuarkCode к нативному gopls по stdio/JSON-RPC для Go.",
+      "repository": "https://github.com/Nskdima/quarkplugin",
+      "download_url": "https://github.com/Nskdima/quarkplugin/releases/latest/download/go-lsp-0.1.0.qkcode",
+      "sha256": "825ad27bf3122fe19312b4b8cb799025c97348f82ed6de5b7eeef7731c785666",
+      "min_editor_version": "0.1.0",
+      "languages": ["go"],
+      "permissions": {
+        "buffer_read": false,
+        "buffer_write": false,
+        "register_commands": false,
+        "ui_status_bar": false,
+        "ui_tree_view": false,
+        "provide_lsp": true
+      }
+    },
+    {
+      "id": "org.quarkcode.typescript-lsp",
+      "name": "TypeScript / JS LSP",
+      "version": "0.1.0",
+      "author": "QuarkCode",
+      "description": "Подключает QuarkCode к typescript-language-server по stdio/JSON-RPC.",
+      "repository": "https://github.com/Nskdima/quarkplugin",
+      "download_url": "https://github.com/Nskdima/quarkplugin/releases/latest/download/typescript-lsp-0.1.0.qkcode",
+      "sha256": "c8548ccf002a2a98fd09b5ba81667a913e6cefed292051e3c7badf81a1df5b19",
+      "min_editor_version": "0.1.0",
+      "languages": ["typescript", "javascript"],
+      "permissions": {
+        "buffer_read": false,
+        "buffer_write": false,
+        "register_commands": false,
+        "ui_status_bar": false,
+        "ui_tree_view": false,
+        "provide_lsp": true
+      }
     }
   ]
 }

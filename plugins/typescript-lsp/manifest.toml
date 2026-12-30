@@ -1,0 +1,17 @@
+id = "org.quarkcode.typescript-lsp"
+name = "TypeScript / JS LSP"
+version = "0.1.0"
+author = "QuarkCode"
+description = "Connects QuarkCode to typescript-language-server over stdio/JSON-RPC."
+entry = "plugin.wasm"
+
+[languages.typescript]
+extensions = ["ts", "tsx", "mts", "cts"]
+comment_line = "//"
+
+[languages.javascript]
+extensions = ["js", "jsx", "mjs", "cjs"]
+comment_line = "//"
+
+[permissions]
+provide_lsp = true

@@ -1,0 +1,13 @@
+id = "org.quarkcode.go-lsp"
+name = "Go LSP (gopls)"
+version = "0.1.0"
+author = "QuarkCode"
+description = "Connects QuarkCode to native gopls over stdio/JSON-RPC for Go."
+entry = "plugin.wasm"
+
+[languages.go]
+extensions = ["go"]
+comment_line = "//"
+
+[permissions]
+provide_lsp = true

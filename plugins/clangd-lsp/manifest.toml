@@ -1,0 +1,17 @@
+id = "org.quarkcode.clangd-lsp"
+name = "C/C++ LSP (clangd)"
+version = "0.1.0"
+author = "QuarkCode"
+description = "Connects QuarkCode to native clangd over stdio/JSON-RPC for C and C++."
+entry = "plugin.wasm"
+
+[languages.c]
+extensions = ["c", "h"]
+comment_line = "//"
+
+[languages.cpp]
+extensions = ["cpp", "cc", "cxx", "hpp", "hh"]
+comment_line = "//"
+
+[permissions]
+provide_lsp = true
