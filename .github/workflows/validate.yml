@@ -1,0 +1,43 @@
+name: Validate Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate index.json schema
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+
+          with open("index.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          plugins = data.get("plugins")
+          assert isinstance(plugins, list) and len(plugins) > 0, "plugins must be a non-empty list"
+
+          seen = set()
+          sha_re = re.compile(r"^[0-9a-f]{64}$")
+          id_re = re.compile(r"^[a-zA-Z0-9._-]+$")
+
+          for p in plugins:
+              pid = p["id"]
+              assert id_re.match(pid), f"invalid id: {pid}"
+              assert pid not in seen, f"duplicate id: {pid}"
+              seen.add(pid)
+              assert p["name"].strip(), f"empty name for {pid}"
+              assert p["version"].strip(), f"empty version for {pid}"
+              url = p["download_url"]
+              assert url.startswith("https://github.com/") and "/releases/latest/" in url, f"invalid download_url for {pid}: {url}"
+              assert sha_re.match(p["sha256"]), f"invalid sha256 for {pid}: {p['sha256']}"
+              assert isinstance(p.get("permissions"), dict), f"missing permissions object for {pid}"
+
+          print(f"OK: validated {len(plugins)} plugins in index.json")
+          PY
